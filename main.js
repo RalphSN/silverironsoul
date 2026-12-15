@@ -1,199 +1,298 @@
-window.onload = function () {
-  // ** Preloader**
-  const preloader = document.querySelector(".preloader");
-  const allElements = document.querySelectorAll(".navbar, .footer, .main");
-  const coverImg = document.querySelector(".cover .cover-image-container img");
+(() => {
+  const root = document.documentElement;
+  root.classList.add("js-enabled");
 
-  // ** 漢堡選單功能**
-  const menuButton = document.querySelector(".hamburger-menu");
-  const menu = document.querySelector(".navbar-auth-slide");
-  const overlay = document.querySelector(".menu-overlay");
-  const closeButton = document.querySelector(".close-menu");
-  const navbarLinks = document.querySelectorAll(".navbar-links a");
+  const prefersReducedMotion = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // ** Service item => Hover-Lightbox
-  // const serviceItems = document.querySelectorAll(".service-item");
+  const init = () => {
+    const preloader = document.getElementById("preloader");
+    const navbar = document.getElementById("navbar");
+    const menuToggle = document.getElementById("menuToggle");
+    const menuClose = document.getElementById("menuClose");
+    const primaryNav = document.getElementById("primaryNav");
+    const menuOverlay = document.getElementById("menuOverlay");
+    const navLinks = Array.from(document.querySelectorAll(".navbar-links a"));
+    const goTopButton = document.getElementById("goTopButton");
 
-  // ** 計算滾軸寬度**
-  const scrollbarWidth =
-    window.innerWidth - document.documentElement.clientWidth;
+    /* ----------------------------------------------------------------------
+       1. Preloader: fast reveal + hard timeout fallback (never stuck)
+       ---------------------------------------------------------------------- */
+    const hidePreloader = () => {
+      if (!preloader || preloader.classList.contains("hidden")) return;
+      preloader.classList.add("hidden");
+    };
 
-  // ** 禁用滾動位置記憶，確保重新整理回到頂部**
-  if ("scrollRestoration" in history) {
-    history.scrollRestoration = "manual";
-  }
-
-  // ** 強制滾動到頂部，確保 preloader 可見**
-  setTimeout(() => {
-    window.scrollTo(0, 0);
-  }, 0);
-
-  // ** Preloader**
-  document.body.style.overflow = "hidden";
-  document.body.style.paddingRight = `${scrollbarWidth}px`; // 避免頁面跳動
-  const fixedElements = document.querySelectorAll(".navbar, .footer");
-  fixedElements.forEach((el) => {
-    el.style.paddingRight = `${scrollbarWidth}px`;
-  });
-
-  setTimeout(() => {
-    preloader.classList.add("hidden");
-    document.body.style.overflow = "";
-    document.body.style.paddingRight = "";
-    allElements.forEach((el) => {
-      el.classList.add("loaded");
-    });
-    fixedElements.forEach((el) => {
-      el.style.paddingRight = "";
-    });
-    setTimeout(() => {
-      allElements.forEach((el) => {
-        el.style.display = "flex";
-      }, 500);
-    });
-    coverImg.style.display = "block";
-  }, 1500);
-
-  // **攔截 a 不改變網址**
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", function (event) {
-      event.preventDefault();
-
-      const targetId = this.getAttribute("href").substring(1);
-      const targetElement = document.getElementById(targetId);
-      const navbar = document.querySelector(".navbar");
-      const navbarHeight = navbar ? navbar.offsetHeight : 0;
-
-      if (targetElement) {
-        requestAnimationFrame(() => {
-          window.scrollTo({
-            top: targetElement.offsetTop - navbarHeight,
-            behavior: "smooth",
-          });
-        });
+    if (preloader) {
+      if (prefersReducedMotion()) {
+        hidePreloader();
+      } else {
+        const fastTimer = window.setTimeout(hidePreloader, 250);
+        window.addEventListener(
+          "load",
+          () => {
+            window.clearTimeout(fastTimer);
+            hidePreloader();
+          },
+          { once: true }
+        );
+        // Hard safety timeout if any subresource stalls
+        window.setTimeout(hidePreloader, 1200);
       }
-    });
-  });
+    }
 
-  if (menuButton && menu && overlay && closeButton) {
-    menuButton.addEventListener("click", function (event) {
-      menu.classList.add("open");
-      overlay.classList.add("open");
-      event.stopPropagation();
-    });
-
-    closeButton.addEventListener("click", function () {
-      menu.classList.remove("open");
-      overlay.classList.remove("open");
-    });
-
-    overlay.addEventListener("click", function () {
-      menu.classList.remove("open");
-      overlay.classList.remove("open");
-    });
-
-    document.addEventListener("click", function (event) {
-      if (!menu.contains(event.target) && !menuButton.contains(event.target)) {
-        menu.classList.remove("open");
-        overlay.classList.remove("open");
+    // Reset transient UI states on bfcache restore or tab return
+    const resetTransientState = () => {
+      hidePreloader();
+      closeMenu({ restoreFocus: false });
+    };
+    window.addEventListener("pageshow", resetTransientState);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        hidePreloader();
       }
     });
 
-    // ** 點擊選單內連結後關閉選單**
-    navbarLinks.forEach((link) => {
-      link.addEventListener("click", function () {
-        menu.classList.remove("open");
-        overlay.classList.remove("open");
+    /* ----------------------------------------------------------------------
+       2. Accessible Mobile Drawer (Scroll lock, Esc, Focus restore)
+       ---------------------------------------------------------------------- */
+    let isMenuOpen = false;
+    let lockedScrollY = 0;
+
+    const openMenu = () => {
+      if (!primaryNav || !menuOverlay || !menuToggle || isMenuOpen) return;
+      isMenuOpen = true;
+      lockedScrollY = window.scrollY;
+      root.style.setProperty("--scroll-lock-y", `${lockedScrollY}px`);
+      primaryNav.classList.add("open");
+      menuOverlay.classList.add("open");
+      root.classList.add("nav-open");
+      document.body.classList.add("nav-open");
+      menuToggle.setAttribute("aria-expanded", "true");
+      menuToggle.setAttribute("aria-label", "關閉導覽選單");
+      if (menuClose) {
+        menuClose.focus({ preventScroll: true });
+      }
+    };
+
+    function closeMenu({ restoreFocus = true, restoreScroll = true } = {}) {
+      if (!primaryNav || !menuOverlay || !menuToggle || !isMenuOpen) return;
+      isMenuOpen = false;
+      primaryNav.classList.remove("open");
+      menuOverlay.classList.remove("open");
+      root.classList.remove("nav-open");
+      document.body.classList.remove("nav-open");
+      root.style.removeProperty("--scroll-lock-y");
+      if (restoreScroll) {
+        window.scrollTo({ top: lockedScrollY, behavior: "auto" });
+      }
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "開啟導覽選單");
+      if (restoreFocus) {
+        menuToggle.focus({ preventScroll: true });
+      }
+    }
+
+    if (menuToggle && primaryNav && menuOverlay) {
+      menuToggle.addEventListener("click", () => {
+        if (isMenuOpen) {
+          closeMenu();
+        } else {
+          openMenu();
+        }
+      });
+
+      if (menuClose) {
+        menuClose.addEventListener("click", () => closeMenu());
+      }
+
+      menuOverlay.addEventListener("click", () => closeMenu());
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && isMenuOpen) {
+          event.preventDefault();
+          closeMenu();
+        }
+      });
+
+      // Automatically close drawer when crossing into desktop breakpoint
+      const desktopMq = window.matchMedia("(min-width: 1024px)");
+      const handleBreakpointChange = (e) => {
+        if (e.matches && isMenuOpen) {
+          closeMenu({ restoreFocus: false });
+        }
+      };
+      if (desktopMq.addEventListener) {
+        desktopMq.addEventListener("change", handleBreakpointChange);
+      }
+    }
+
+    /* ----------------------------------------------------------------------
+       3. Centralized Anchor Navigation
+       ---------------------------------------------------------------------- */
+    const scrollToTarget = (targetId) => {
+      const target = document.getElementById(targetId);
+      if (!target) return;
+
+      const navHeight = navbar ? navbar.offsetHeight : 0;
+      const top =
+        targetId === "cover"
+          ? 0
+          : Math.max(0, target.getBoundingClientRect().top + window.scrollY - navHeight);
+
+      if (targetId === "cover") {
+        setActiveNav("");
+      }
+
+      window.scrollTo({
+        top,
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+      });
+
+      // Ensure Scroll Spy & GoTop settle cleanly after programmatic scroll completes
+      window.setTimeout(syncScrollUI, 150);
+      window.setTimeout(syncScrollUI, 650);
+    };
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", (event) => {
+        const href = anchor.getAttribute("href");
+        if (!href || href.length <= 1) return;
+        const targetId = href.slice(1);
+        const target = document.getElementById(targetId);
+        if (!target) return;
+
+        event.preventDefault();
+        const wasMenuOpen = isMenuOpen;
+        if (wasMenuOpen) {
+          closeMenu({ restoreFocus: false, restoreScroll: true });
+        }
+        // Clear pointer-click focus so hover/active frame never sticks after scrolling
+        if (event.detail > 0) {
+          anchor.blur();
+        }
+        if (wasMenuOpen) {
+          window.requestAnimationFrame(() => scrollToTarget(targetId));
+        } else {
+          scrollToTarget(targetId);
+        }
       });
     });
-  }
 
-  // ** 語言切換**
-  document.querySelectorAll(".dropdown-menu li").forEach((item) => {
-    item.addEventListener("click", function () {
-      const lang = item.getAttribute("data-lang");
-      if (lang) {
-        localStorage.setItem("language", lang);
-        location.reload();
+    /* ----------------------------------------------------------------------
+       4. Scroll State (Navbar elevation, Go-Top, Scroll Spy)
+       ---------------------------------------------------------------------- */
+    const trackedSections = ["service", "about", "footer"]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    const setActiveNav = (sectionId) => {
+      navLinks.forEach((link) => {
+        const section = link.dataset.section;
+        const isMatch = Boolean(section && section !== "cover" && section === sectionId);
+        link.classList.toggle("is-active", isMatch);
+        if (isMatch) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    const updateScrollSpy = () => {
+      if (isMenuOpen) return;
+      const scrollY = window.scrollY;
+      const viewportHeight = window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      const navHeight = navbar ? navbar.offsetHeight : 0;
+
+      // Near bottom of document -> highlight footer/contact
+      if (scrollY + viewportHeight >= docHeight - 40) {
+        setActiveNav("footer");
+        return;
       }
-    });
-  });
 
-  // ** Swiper.js 輪播功能**
-  const worksSlider = document.querySelector(".works-slider");
-  if (worksSlider) {
-    new Swiper(".works-slider", {
-      loop: false,
-      loopAdditionalSlides: 1,
-      loopedSlides: 3,
-      spaceBetween: 20,
-      slidesPerView: 1,
-      navigation: {
-        nextEl: ".swiper-button-next",
-        prevEl: ".swiper-button-prev",
-      },
-      pagination: {
-        el: ".swiper-pagination",
-        clickable: true,
-      },
-    });
+      const probeY = scrollY + navHeight + viewportHeight * 0.28;
+      let currentId = "";
+
+      for (const section of trackedSections) {
+        if (section.offsetTop <= probeY) {
+          currentId = section.id;
+        }
+      }
+
+      setActiveNav(currentId);
+    };
+
+    function syncScrollUI() {
+      if (isMenuOpen) return;
+      const y = window.scrollY;
+      if (navbar) {
+        navbar.classList.toggle("is-scrolled", y > 24);
+      }
+      if (goTopButton) {
+        goTopButton.classList.toggle("show", y > 320);
+      }
+      updateScrollSpy();
+    }
+
+    let scrollTicking = false;
+    const onScroll = () => {
+      if (scrollTicking || isMenuOpen) return;
+      scrollTicking = true;
+      window.requestAnimationFrame(() => {
+        syncScrollUI();
+        scrollTicking = false;
+      });
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scrollend", syncScrollUI, { passive: true });
+    syncScrollUI();
+
+    if (goTopButton) {
+      goTopButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReducedMotion() ? "auto" : "smooth",
+        });
+      });
+    }
+
+    /* ----------------------------------------------------------------------
+       5. Scroll Reveal (IntersectionObserver + reduced-motion fallback)
+       ---------------------------------------------------------------------- */
+    const revealTargets = document.querySelectorAll(".reveal");
+
+    if (
+      revealTargets.length > 0 &&
+      "IntersectionObserver" in window &&
+      !prefersReducedMotion()
+    ) {
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.12,
+          rootMargin: "0px 0px -40px 0px",
+        }
+      );
+
+      revealTargets.forEach((el) => revealObserver.observe(el));
+    } else {
+      revealTargets.forEach((el) => el.classList.add("is-visible"));
+    }
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
   } else {
-    console.error("Swiper container not found!");
+    init();
   }
-
-  // ** Go Top 按鈕功能**
-  const goTopButton = document.getElementById("goTopButton");
-
-  if (goTopButton) {
-    window.addEventListener("scroll", function () {
-      if (window.scrollY > 300) {
-        goTopButton.classList.add("show");
-      } else {
-        goTopButton.classList.remove("show");
-      }
-    });
-
-    goTopButton.addEventListener("click", function () {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  }
-
-  // ** Service item => Hover-Lightbox**
-
-  // serviceItems.forEach((item) => {
-  //   const inner = item.querySelector(".service-item-inner");
-  //   const details = item.querySelector(".service-item-details");
-
-  //   let isHovered = false;
-
-  //   item.addEventListener("mouseenter", () => {
-  //     isHovered = true;
-  //     inner.style.transform = "scale(2)";
-  //     inner.style.zIndex = "10";
-  //     details.style.visibility = "visible";
-  //     setTimeout(() => {
-  //       if (isHovered) details.style.opacity = "1";
-  //     }, 100);
-  //   });
-
-  //   item.addEventListener("mouseleave", () => {
-  //     isHovered = false;
-
-  //     setTimeout(() => {
-  //       if (!isHovered) {
-  //         details.style.opacity = "0";
-  //         setTimeout(() => {
-  //           if (!isHovered) {
-  //             inner.style.transform = "scale(1)";
-  //             details.style.visibility = "hidden";
-  //             details.style.opacity = "0";
-  //             setTimeout(() => {
-  //               inner.style.zIndex = "5";
-  //             }, 100);
-  //           }
-  //         }, 10);
-  //       }
-  //     }, 10);
-  //   });
-  // });
-};
+})();

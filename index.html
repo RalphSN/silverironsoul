@@ -1,207 +1,416 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hant-TW">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./assets/logo-s.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Silver Iron Soul</title>
+    <title>銀鐵魄遊戲有限公司｜Silver Iron Soul</title>
+    <meta
+      name="description"
+      content="銀鐵魄遊戲有限公司專注於完整遊戲解決方案，涵蓋專業客服支援、SDK 快速整合、客製化遊戲開發、發行推廣支援與平台體驗提升。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="銀鐵魄遊戲有限公司｜Silver Iron Soul" />
+    <meta
+      property="og:description"
+      content="破界創新，暢玩未來。銀鐵魄提供從客製化遊戲開發、SDK 整合到發行與客服支援的一站式遊戲服務。"
+    />
+    <meta property="og:image" content="assets/images/logo.webp" />
+    <meta name="theme-color" content="#1f2126" />
 
-    <link rel="stylesheet" href="assets/swiper-bundle.min.css" />
+    <link rel="icon" type="image/svg+xml" href="./assets/logo-s.svg" />
 
-    <link rel="stylesheet" href="main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap"
+    />
+
+    <link rel="stylesheet" href="main.css?v=3" />
   </head>
   <body>
-    <div class="preloader">
-      <div class="load">
-        <hr />
-        <hr />
-        <hr />
-        <hr />
+    <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <div class="load" role="presentation">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
       </div>
     </div>
-    <header class="navbar">
-      <div class="navbar-container">
-        <a class="navbar-logo" href="#cover">
-          <img src="assets/images/logo.png" alt="Logo" class="logo" />
+
+    <header class="navbar" id="navbar">
+      <div class="navbar-inner">
+        <a class="navbar-logo" href="#cover" aria-label="銀鐵魄遊戲有限公司 回到首頁">
+          <img
+            src="assets/images/logo.webp"
+            alt="銀鐵魄 Silver Iron Soul"
+            width="1642"
+            height="612"
+            decoding="async"
+          />
         </a>
-      </div>
 
-      <button class="hamburger-menu">
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
-      </button>
+        <button
+          type="button"
+          class="hamburger-menu"
+          id="menuToggle"
+          aria-label="開啟導覽選單"
+          aria-expanded="false"
+          aria-controls="primaryNav"
+        >
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+        </button>
 
-      <div class="menu-overlay"></div>
+        <div class="menu-overlay" id="menuOverlay" aria-hidden="true"></div>
 
-      <div class="navbar-auth-slide">
-        <button class="close-menu">×</button>
-        <ul class="navbar-links">
-          <li><a href="#about">關於我們</a></li>
+        <nav class="navbar-nav" id="primaryNav" aria-label="主導覽列">
+          <button
+            type="button"
+            class="close-menu"
+            id="menuClose"
+            aria-label="關閉導覽選單"
+          >
+            <span aria-hidden="true">&times;</span>
+          </button>
 
-          <li><a href="#service">服務項目</a></li>
-
-          <li><a href="#works">作品資訊</a></li>
-
-          <li><a href="#footer">聯絡諮詢</a></li>
-        </ul>
-
-        <div class="language-dropdown">
-          <button class="dropdown-toggle"></button>
-          <ul class="dropdown-menu">
-            <li data-lang="en"></li>
+          <ul class="navbar-links">
+            <li><a href="#cover" data-section="cover">首頁</a></li>
+            <li><a href="#service" data-section="service">服務項目</a></li>
+            <li><a href="#about" data-section="about">關於我們</a></li>
+            <li><a href="#footer" data-section="footer">聯絡諮詢</a></li>
           </ul>
-        </div>
+        </nav>
       </div>
     </header>
 
-    <main class="main">
-      <section class="cover" id="cover">
-        <div class="cover-image-container">
-          <img src="assets/images/logo.png" alt="logo" />
-        </div>
-        <div class="cover-content">
-          <h1 class="cover-title">破界創新<span>，</span><br />暢玩未來</h1>
-          <!--  <p class="cover-description">
-            將創意化為現實，為您創造無與倫比的價值！
-          </p>  -->
-        </div>
-        <div class="cover-btn-container">
-          <a class="cover-btn" href="#service"> 了解更多 </a>
+    <main class="main" id="main-content">
+      <section class="cover" id="cover" aria-labelledby="cover-heading">
+        <div class="cover-inner">
+          <div class="cover-brand">
+            <img
+              src="assets/images/logo.webp"
+              alt="銀鐵魄 Silver Iron Soul 標誌"
+              width="1642"
+              height="612"
+              fetchpriority="high"
+            />
+          </div>
 
-          <a class="cover-btn" href="#footer"> 聯絡我們 </a>
+          <div class="cover-content">
+            <h1 class="cover-title" id="cover-heading">
+              破界創新<span class="cover-comma">，</span
+              ><br class="cover-break" />暢玩未來
+            </h1>
+            <p class="cover-subtitle">
+              從客製化開發、SDK 整合到發行營運，提供完整遊戲解決方案
+            </p>
+          </div>
+
+          <div class="cover-btn-container">
+            <a class="cover-btn cover-btn--primary" href="#service">
+              <span>了解更多</span>
+            </a>
+            <a class="cover-btn cover-btn--secondary" href="#footer">
+              <span>聯絡我們</span>
+            </a>
+          </div>
+        </div>
+
+        <a
+          class="scroll-cue"
+          href="#service"
+          aria-label="向下瀏覽服務項目"
+        >
+          <span class="scroll-cue__label">SCROLL</span>
+          <span class="scroll-cue__line" aria-hidden="true"></span>
+        </a>
+      </section>
+
+      <section class="service" id="service" aria-labelledby="service-heading">
+        <div class="section-inner">
+          <header class="section-header reveal">
+            <p class="section-eyebrow">OUR SERVICES</p>
+            <h2 class="section-title" id="service-heading">服務項目</h2>
+            <p class="section-lead">專注每個細節，打造非凡體驗</p>
+          </header>
+
+          <div class="service-grid">
+            <article class="service-card service-card--rose reveal" style="--stagger: 0">
+              <div class="service-card__head">
+                <span class="service-card__num" aria-hidden="true">01</span>
+                <svg
+                  class="service-card__icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 13v-1a8 8 0 0 1 16 0v1" />
+                  <rect x="2" y="13" width="4" height="6" rx="1.5" />
+                  <rect x="18" y="13" width="4" height="6" rx="1.5" />
+                  <path d="M20 19a3 3 0 0 1-3 3h-3" />
+                </svg>
+                <h3 class="service-card__title">客服專家支援</h3>
+              </div>
+              <div class="service-card__body">
+                <div class="service-card__frame">
+                  <p>專業客服，快速回應玩家問題，保障遊戲暢玩與滿意度。</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="service-card service-card--bronze reveal" style="--stagger: 1">
+              <div class="service-card__head">
+                <span class="service-card__num" aria-hidden="true">02</span>
+                <svg
+                  class="service-card__icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                  <line x1="14" y1="4" x2="10" y2="20" />
+                </svg>
+                <h3 class="service-card__title">SDK 快速整合</h3>
+              </div>
+              <div class="service-card__body">
+                <div class="service-card__frame">
+                  <p>提供高效 SDK 接入方案，降低開發成本，快速啟動遊戲功能。</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="service-card service-card--teal reveal" style="--stagger: 2">
+              <div class="service-card__head">
+                <span class="service-card__num" aria-hidden="true">03</span>
+                <svg
+                  class="service-card__icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="2" y="6" width="20" height="12" rx="4" />
+                  <line x1="6" y1="12" x2="10" y2="12" />
+                  <line x1="8" y1="10" x2="8" y2="14" />
+                  <circle cx="15.5" cy="11" r="0.8" fill="currentColor" />
+                  <circle cx="17.5" cy="13" r="0.8" fill="currentColor" />
+                </svg>
+                <h3 class="service-card__title">客製化遊戲打造</h3>
+              </div>
+              <div class="service-card__body">
+                <div class="service-card__frame">
+                  <p>依需求量身打造遊戲，涵蓋各平台與類型，實現創意與玩法。</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="service-card service-card--violet reveal" style="--stagger: 3">
+              <div class="service-card__head">
+                <span class="service-card__num" aria-hidden="true">04</span>
+                <svg
+                  class="service-card__icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+                  <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+                  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+                  <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+                </svg>
+                <h3 class="service-card__title">發行與推廣支援</h3>
+              </div>
+              <div class="service-card__body">
+                <div class="service-card__frame">
+                  <p>協助遊戲上架與市場宣傳，擴大曝光，提高玩家觸達率。</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="service-card service-card--steel reveal" style="--stagger: 4">
+              <div class="service-card__head">
+                <span class="service-card__num" aria-hidden="true">05</span>
+                <svg
+                  class="service-card__icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="4" width="18" height="12" rx="2" />
+                  <line x1="8" y1="20" x2="16" y2="20" />
+                  <line x1="12" y1="16" x2="12" y2="20" />
+                  <polyline points="7 12 10 9 13 11 17 7" />
+                </svg>
+                <h3 class="service-card__title">平台體驗提升</h3>
+              </div>
+              <div class="service-card__body">
+                <div class="service-card__frame">
+                  <p>優化介面與操作流程，提升用戶互動與留存率，增強平台吸引力。</p>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
-      <section class="service" id="service">
-        <!--<div class="service-dots">
-          <div class="dot cust" title="專業客服支援"></div>
+      <section class="about" id="about" aria-labelledby="about-heading">
+        <div class="section-inner">
+          <header class="section-header reveal">
+            <p class="section-eyebrow">ABOUT US</p>
+            <h2 class="section-title" id="about-heading">關於我們</h2>
+          </header>
 
-          <div class="dot sdk" title="高效SDK整合"></div>
+          <div class="about-layout">
+            <article class="about-article reveal" style="--stagger: 0">
+              <div class="about-article__head">
+                <h3 class="about-article__title">
+                  <span>創意與專業，</span>
+                  <span>成就每個遊戲夢想。</span>
+                </h3>
+              </div>
 
-          <div class="dot design" title="創新軟體設計"></div>
+              <div class="about-article__body">
+                <div class="about-block">
+                  <h4>銀鐵魄遊戲公司專注於提供完整遊戲解決方案</h4>
+                  <p>
+                    我們的服務涵蓋玩家服務專家支援、SDK 快速整合、客製化遊戲打造、遊戲發行與推廣支援，以及平台體驗提升。
+                  </p>
+                  <p>
+                    團隊將創意與技術完美結合，確保每個專案從設計到發行都能呈現最佳品質與流暢體驗。
+                  </p>
+                </div>
 
-          <div class="dot develop" title="定製遊戲開發"></div>
+                <div class="about-block">
+                  <h4>提升品牌價值，打造獨特遊戲體驗</h4>
+                  <p>
+                    銀鐵魄致力於為玩家帶來難忘體驗，同時幫助客戶在競爭激烈的市場中脫穎而出。
+                  </p>
+                  <p>
+                    專業與創新並行，我們的每一個細節都以玩家與客戶的成功為核心。
+                  </p>
+                </div>
+              </div>
+            </article>
 
-          <div class="dot pub" title="遊戲發行服務"></div>
-
-          <div class="dot opt" title="平台設計優化"></div>
-        </div>-->
-
-        <div class="service-item-container">
-          <div class="service-item">
-            <img src="./assets/images/service-item/customer.png" alt="" />
-            <p>專業客服，快速回應玩家問題，保障遊戲暢玩與滿意度。</p>
-          </div>
-          <div class="service-item">
-            <img src="./assets/images/service-item/sdk.png" alt="" />
-            <p>提供高效SDK接入方案，降低開發成本，快速啟動遊戲功能。</p>
-          </div>
-          <div class="service-item">
-            <img src="./assets/images/service-item/customize.png" alt="" />
-            <p>依需求量身打造遊戲，涵蓋各平台與類型，實現創意與玩法。</p>
-          </div>
-          <div class="service-item">
-            <img src="./assets/images/service-item/release.png" alt="" />
-            <p>協助遊戲上架與市場宣傳，擴大曝光，提高玩家觸達率。</p>
-          </div>
-          <div class="service-item">
-            <img src="./assets/images/service-item/platform.png" alt="" />
-            <p>優化界面與操作流程，提升用戶互動與留存率，增強平台吸引力。</p>
-          </div>
-        </div>
-
-        <h2 class="service-title">專注每個細節，打造非凡體驗</h2>
-      </section>
-
-      <section class="about" id="about">
-        <div class="about-content">
-          <div class="about-article">
-            <div class="about-content__title-container">
-              <h3 class="about-content__title">創意與專業，</h3>
-              <h3 class="about-content__title">成就每個遊戲夢想。</h3>
-            </div>
-            <div class="about-text">
-              <h4>銀鐵魄遊戲公司專注於提供完整遊戲解決方案</h4>
-              <p>
-                我們的服務涵蓋玩家服務專家支援、SDK快速整合、客製化遊戲打造、遊戲發行與推廣支援，以及平台體驗提升。<br />團隊將創意與技術完美結合，確保每個專案從設計到發行都能呈現最佳品質與流暢體驗。
-              </p>
-              <h4>提升品牌價值，打造獨特遊戲體驗</h4>
-              <p>
-                銀鐵魄致力於為玩家帶來難忘體驗，同時幫助客戶在競爭激烈的市場中脫穎而出。<br />專業與創新並行，我們的每一個細節都以玩家與客戶的成功為核心。
-              </p>
-            </div>
-          </div>
-          <div class="about-img-container">
-            <figure class="about-img team2">
-              <img src="./assets/images/team2.png" alt="" />
-            </figure>
-            <figure class="about-img team1">
-              <img src="./assets/images/team1.png" alt="" />
-            </figure>
-          </div>
-        </div>
-        <h2 class="about-title">專注每個細節，打造非凡體驗</h2>
-      </section>
-
-      <section class="works" id="works">
-        <div class="works-header">
-          <h2 class="works-title">精選成果</h2>
-        </div>
-
-        <div class="works-slider swiper">
-          <div class="swiper-wrapper">
-            <div class="swiper-slide">
-              <img
-                src="assets/images/works.png"
-                alt="Work 1"
-                class="works-image"
-              />
-            </div>
-
-            <div class="swiper-slide">
-              <img
-                src="assets/images/works2.png"
-                alt="Work 2"
-                class="works-image"
-              />
-            </div>
-
-            <div class="swiper-slide">
-              <img
-                src="assets/images/works3.png"
-                alt="Work 3"
-                class="works-image"
-              />
+            <div class="about-gallery reveal" style="--stagger: 1">
+              <figure class="about-photo about-photo--back">
+                <img
+                  src="assets/images/team2.webp"
+                  alt="銀鐵魄團隊協作與討論"
+                  width="749"
+                  height="473"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <figure class="about-photo about-photo--front">
+                <img
+                  src="assets/images/team1.webp"
+                  alt="團隊合作理念意象"
+                  width="830"
+                  height="578"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
             </div>
           </div>
-
-          <div class="swiper-button-next"></div>
-          <div class="swiper-button-prev"></div>
-          <div class="swiper-pagination"></div>
         </div>
       </section>
     </main>
 
     <footer class="footer" id="footer">
-      <div class="footer-info">
-        <div class="footer-logo">
-          <img src="assets/images/logo.png" alt="公司標誌" />
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="#cover" class="footer-logo" aria-label="回到頁首">
+            <img
+              src="assets/images/logo.webp"
+              alt="銀鐵魄遊戲有限公司標誌"
+              width="1642"
+              height="612"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
         </div>
+
         <address class="footer-address">
-          <h2>銀鐵魄遊戲有限公司</h2>
-          <div class="footer-address__content">
-            <p>地址：台北市大安區敦化南路一段205號十樓之5(1105室)</p>
-            <p>電話：<a href="tel:0227318957">02-2731-8957</a></p>
-            <p>信箱：support@silverironsoul.com</p>
-          </div>
+          <h2 class="footer-company">銀鐵魄遊戲有限公司</h2>
+          <ul class="footer-contact-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              <span>地址：台北市大安區敦化南路一段205號十樓之5（1105室）</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>電話：<a href="tel:0227318957">02-2731-8957</a></span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              <span>
+                信箱：<a href="mailto:support@silverironsoul.com">support@silverironsoul.com</a>
+              </span>
+            </li>
+          </ul>
         </address>
       </div>
+
+      <div class="footer-bottom">
+        <p>&copy; Silver Iron Soul Co., Ltd. All Rights Reserved.</p>
+      </div>
     </footer>
-    <button id="goTopButton" class="go-top-btn">&#8679;</button>
 
-    <script src="assets/swiper-bundle.min.js"></script>
+    <button
+      type="button"
+      id="goTopButton"
+      class="go-top-btn"
+      aria-label="回到頁面頂部"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <polyline points="18 15 12 9 6 15" />
+      </svg>
+    </button>
 
-    <script src="main.js" defer></script>
+    <script src="main.js?v=3" defer></script>
   </body>
 </html>
